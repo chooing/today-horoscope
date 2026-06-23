@@ -4,6 +4,7 @@ import {
   birthdayToDate,
   parseProfile,
   serializeProfile,
+  validateProfile,
   type Profile,
 } from './profile';
 
@@ -41,6 +42,22 @@ describe('profile', () => {
     it('returns the profile for valid input', () => {
       const raw = JSON.stringify({ birthday: '1990-03-21', jobGroup: 'developer' });
       expect(parseProfile(raw)).toEqual({ birthday: '1990-03-21', jobGroup: 'developer' });
+    });
+  });
+
+  describe('validateProfile', () => {
+    it('returns the profile for a valid structured input', () => {
+      expect(validateProfile({ birthday: '1990-03-21', jobGroup: 'planner' })).toEqual({
+        birthday: '1990-03-21',
+        jobGroup: 'planner',
+      });
+    });
+
+    it('returns null for missing fields, bad job group, or impossible date', () => {
+      expect(validateProfile({})).toBeNull();
+      expect(validateProfile({ birthday: '', jobGroup: 'developer' })).toBeNull();
+      expect(validateProfile({ birthday: '1990-03-21', jobGroup: '' })).toBeNull();
+      expect(validateProfile({ birthday: '2026-02-30', jobGroup: 'designer' })).toBeNull();
     });
   });
 

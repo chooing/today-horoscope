@@ -46,6 +46,15 @@ const profileSchema = z.object({
 });
 
 /**
+ * 임의의 구조화된 값을 검증된 Profile로 변환한다(폼 입력·외부 데이터 공용).
+ * 형식·직업군·실제 달력 날짜를 모두 통과해야 하며, 실패 시 null(절대 throw 안 함).
+ */
+export function validateProfile(data: unknown): Profile | null {
+  const result = profileSchema.safeParse(data);
+  return result.success ? result.data : null;
+}
+
+/**
  * localStorage에서 읽은 원시 문자열을 검증된 Profile로 파싱한다.
  * 깨진 JSON·잘못된 직업군·잘못된 날짜는 모두 null을 반환한다(절대 throw 안 함).
  */
@@ -59,8 +68,7 @@ export function parseProfile(raw: string | null): Profile | null {
     return null;
   }
 
-  const result = profileSchema.safeParse(data);
-  return result.success ? result.data : null;
+  return validateProfile(data);
 }
 
 /** Profile을 localStorage 저장용 문자열로 직렬화한다. */
