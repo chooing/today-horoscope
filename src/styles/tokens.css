@@ -13,7 +13,8 @@
   /* 텍스트 — 별빛 화이트 + 흐린 보조. */
   --color-text: oklch(96% 0.01 285);
   --color-text-muted: oklch(74% 0.025 286);
-  --color-text-faint: oklch(58% 0.03 287);
+  /* faint: 표면 위 4.5:1 본문 대비 확보를 위해 상향(WCAG 1.4.3). */
+  --color-text-faint: oklch(70% 0.03 287);
 
   /* 악센트 — 따뜻한 골드(강조) + 별빛 블루(보조). */
   --color-accent: oklch(83% 0.13 85);
@@ -21,8 +22,9 @@
   --color-star: oklch(82% 0.11 255);
 
   /* 경계/구분선 — 표면 위 미세한 빛. */
-  --color-border: oklch(100% 0 0 / 0.1);
-  --color-border-strong: oklch(100% 0 0 / 0.18);
+  /* 비활성 카드 경계도 3:1(1.4.11) 근접하도록 상향. */
+  --color-border: oklch(100% 0 0 / 0.16);
+  --color-border-strong: oklch(100% 0 0 / 0.26);
 
   /* 상태 */
   --color-danger: oklch(70% 0.17 25);

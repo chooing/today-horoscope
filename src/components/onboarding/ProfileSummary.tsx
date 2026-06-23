@@ -1,3 +1,5 @@
+'use client';
+
 import { JOB_LABELS } from '@/lib/jobs';
 import { birthdayToDate, type Profile } from '@/lib/profile';
 import { ZODIAC_LABELS, ZODIAC_SYMBOLS, getZodiacSign } from '@/lib/zodiac';

@@ -28,7 +28,7 @@ export function BirthdayInput({
         value={value}
         max={max}
         onChange={(e) => onChange(e.target.value)}
-        aria-invalid={invalid || undefined}
+        aria-invalid={Boolean(invalid)}
         aria-describedby={errorId}
         className="rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-[var(--color-text)] transition-colors duration-[var(--duration-fast)] [color-scheme:dark] hover:border-[var(--color-border-strong)] focus-visible:border-[var(--color-star)]"
       />

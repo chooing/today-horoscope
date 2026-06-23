@@ -62,6 +62,8 @@ export function ProfileForm({
       next.jobGroup = '직업군을 선택해주세요.';
     }
 
+    // 최종 검증은 도메인 스키마 재사용. date 미지원 브라우저의 텍스트 폴백 등으로
+    // 달력상 불가능한 날짜가 들어온 경우를 여기서 잡는다.
     const profile = next.birthday || next.jobGroup ? null : validateProfile({ birthday, jobGroup });
     if (!next.birthday && !next.jobGroup && !profile) {
       next.birthday = '올바른 생일을 입력해주세요.';
@@ -94,10 +96,13 @@ export function ProfileForm({
       </div>
 
       <div className="flex flex-col gap-3">
-        <span className="text-[length:var(--text-sm)] text-[var(--color-text-muted)]">직업군</span>
+        <span id="jobgroup-label" className="text-[length:var(--text-sm)] text-[var(--color-text-muted)]">
+          직업군
+        </span>
         <JobSelect
           value={jobGroup}
           onChange={setJobGroup}
+          labelId="jobgroup-label"
           errorId={errors.jobGroup ? 'jobgroup-error' : undefined}
         />
         {errors.jobGroup && (

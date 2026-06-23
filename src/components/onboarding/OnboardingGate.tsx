@@ -15,6 +15,11 @@ export function OnboardingGate() {
   const { profile, isLoaded, saveProfile } = useProfile();
   const [isEditing, setIsEditing] = useState(false);
 
+  function handleSave(next: Profile) {
+    saveProfile(next);
+    setIsEditing(false);
+  }
+
   if (!isLoaded) {
     return (
       <div
@@ -22,11 +27,6 @@ export function OnboardingGate() {
         className="h-64 w-full max-w-xl animate-pulse rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]"
       />
     );
-  }
-
-  function handleSave(next: Profile) {
-    saveProfile(next);
-    setIsEditing(false);
   }
 
   // 첫 진입(또는 수정 중) → 폼.
