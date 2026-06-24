@@ -35,6 +35,9 @@ export function HoroscopeHome({ profile, onJobChange, onEdit }: HoroscopeHomePro
 
   useEffect(() => {
     const controller = new AbortController();
+    // 직업군(job) 변경 시 이전 운세 대신 스켈레톤을 즉시 보이기 위한 의도된 동기 리셋.
+    // 검증된 job-switch 새로고침 UX. set-state-in-effect 동일 사례는 #2에서 추적.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setStatus('loading');
 
     fetch(`/api/horoscope?job=${job}`, { signal: controller.signal })

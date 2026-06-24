@@ -24,6 +24,9 @@ export function useProfile(): UseProfileResult {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
+    // SSR-안전 localStorage 읽기: 초기 렌더는 null/false, 마운트 후 동기화(연쇄 렌더 1회는 의도).
+    // !isLoaded 스켈레톤이 이를 가린다. 정석 해법(useSyncExternalStore)은 #2에서 추적.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setProfile(parseProfile(localStorage.getItem(STORAGE_KEY)));
     setIsLoaded(true);
   }, []);
