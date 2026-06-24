@@ -3,7 +3,7 @@ import { OnboardingGate } from "@/components/onboarding/OnboardingGate";
 // 홈 — 서버 컴포넌트. 헤드라인/카피는 서버에서, 인터랙션은 OnboardingGate(client)가 담당.
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center gap-12 px-6 py-[var(--space-section)] text-center">
+    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center gap-12 px-6 py-[var(--space-section)] text-center">
       <header className="flex flex-col items-center gap-4">
         <p className="text-sm uppercase tracking-[0.3em] text-[var(--color-accent)]">
           Today&apos;s Horoscope
