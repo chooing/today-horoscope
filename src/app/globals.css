@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/* 토큰은 CSS 변수로 직접 참조한다(컴포넌트는 Tailwind arbitrary value: bg-[var(--color-surface)]). */
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100dvh;
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  /* 밤하늘 — 중심부 보랏빛 글로우 + 미세한 별 점묘. 정적 배경(모션 없음). */
+  background-color: var(--color-bg-deep);
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, oklch(100% 0 0 / 0.5), transparent),
+    radial-gradient(1px 1px at 75% 18%, oklch(100% 0 0 / 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 55% 62%, oklch(100% 0 0 / 0.4), transparent),
+    radial-gradient(1px 1px at 88% 78%, oklch(100% 0 0 / 0.3), transparent),
+    radial-gradient(1px 1px at 12% 82%, oklch(100% 0 0 / 0.3), transparent),
+    radial-gradient(120% 80% at 50% -10%, oklch(26% 0.08 290 / 0.6), transparent 60%),
+    linear-gradient(180deg, var(--color-bg) 0%, var(--color-bg-deep) 100%);
+  background-attachment: fixed;
+}
+
+/* 헤드라인은 세리프 페어링. */
+h1, h2, h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* 키보드 포커스 가시성 — 별빛 링. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* reduced-motion 존중 — transition/animation 사실상 제거. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
