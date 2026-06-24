@@ -14,21 +14,22 @@ test('first visit shows the onboarding form, saves, persists, and edits', async 
   await page.getByText('개발자', { exact: true }).click();
   await page.getByRole('button', { name: '오늘의 운세 시작하기' }).click();
 
-  // 요약 노출 — 1990-03-21 → 양자리, 개발자.
+  // 저장 → 오늘의 운세 홈 — 1990-03-21 → 양자리 Hero, 직업군 개발자.
   await expect(page.getByRole('heading', { name: '양자리' })).toBeVisible();
-  await expect(page.getByText('개발자 · 1990년 3월 21일')).toBeVisible();
+  await expect(page.getByRole('radio', { name: '개발자' })).toBeChecked();
 
   // 새로고침해도 유지(localStorage).
   await page.reload();
   await expect(page.getByRole('heading', { name: '양자리' })).toBeVisible();
 
-  // 수정 → 직업군 변경 → 저장 반영.
-  await page.getByRole('button', { name: '수정하기' }).click();
+  // 프로필 수정 → 폼 프리필 → 직업군 변경 → 저장 반영.
+  await page.getByRole('button', { name: '프로필 수정' }).click();
   await expect(page.getByLabel('생일')).toHaveValue('1990-03-21');
   await page.getByText('기획자', { exact: true }).click();
   await page.getByRole('button', { name: '저장하기' }).click();
 
-  await expect(page.getByText('기획자 · 1990년 3월 21일')).toBeVisible();
+  // 홈 복귀 — 직업군 기획자 반영, 별자리 유지.
+  await expect(page.getByRole('radio', { name: '기획자' })).toBeChecked();
   await expect(page.getByRole('heading', { name: '양자리' })).toBeVisible();
 });
 
